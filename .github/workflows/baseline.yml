@@ -1,0 +1,39 @@
+name: Baseline CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.15.2'
+
+      - name: Install dependencies
+        run: python -m pip install --no-cache-dir -r requirements.lock
+
+      - name: Lint
+        run: python -m ruff check app tests
+
+      - name: Unit tests
+        run: python -m pytest tests/test_unit.py -v
+
+      - name: CLI tests
+        run: python -m pytest tests/test_cli.py -v
+
+      - name: Build
+        run: |
+          python -m zipapp app -o loglab.pyz
+          python loglab.pyz sample.log
