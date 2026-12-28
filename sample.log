@@ -1,0 +1,6 @@
+GET /home 200
+GET /home 304
+POST /login 401
+GET /products 200
+GET /api 503
+broken line
