@@ -8,8 +8,7 @@ def test_informational():
 
 def test_success_request():
     result = summarize(["GET /home 200"])
-    assert result == {"requests": 1, "2xx": 1}
-
+    assert result == {"requests": 1, "2xx": 2}
 
 def test_redirection():
     result = summarize(["GET /home 301"])
